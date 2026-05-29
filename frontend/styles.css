@@ -1,0 +1,391 @@
+/* ============================================================
+   迷因猜猜 — 黑 / 深藍主題
+   ============================================================ */
+
+:root {
+  /* 底色與表面 */
+  --bg:         #0A1A2E;     /* 最深底色 (背景) */
+  --bg-soft:    #112B4A;     /* 稍亮一階 */
+  --bg-deep:    #050E1C;     /* 最深 */
+  --paper-card: #1B345B;     /* 卡片表面 (常用) */
+  --white:      #284B7E;     /* 更亮一階 (按鈕/chip 預設底) */
+
+  /* 文字 */
+  --ink:        #F2F6FA;     /* 主文字 (亮) */
+  --ink-soft:   #9DB1CB;     /* 次要文字 */
+  --ink-faint:  rgba(242, 246, 250, 0.42);
+
+  /* 強調色 — 全部走藍色家族 */
+  --pink:       #00D4FF;     /* 主行動色：電光青 */
+  --cyan:       #5FB3FF;     /* 次行動：天空藍 */
+  --lime:       #5BE8C8;     /* 成功 / 高亮：水綠 */
+  --violet:     #8B95FF;     /* 藍紫 */
+  --orange:     #FFD06A;     /* 暖點綴 (極少用) */
+  --red:        #FF6464;     /* 警示 */
+
+  /* 在強調色上的文字色 (要深色才對比夠) */
+  --accent-ink: #061226;
+
+  --border-w:    2.5px;
+  --shadow-hard: 4px 4px 0 var(--ink);
+  --shadow-mid:  3px 3px 0 var(--ink);
+  --shadow-soft: 2px 2px 0 var(--ink);
+
+  --radius:     6px;
+  --radius-lg:  14px;
+}
+
+/* ----- fonts ----- */
+.f-impact { font-family: 'Bangers', 'Anton', 'Noto Sans TC', Impact, sans-serif; letter-spacing: 0.05em; }
+.f-anton  { font-family: 'Anton', 'Noto Sans TC', Impact, sans-serif; letter-spacing: 0.02em; }
+.f-body   { font-family: 'Noto Sans TC', 'PingFang TC', system-ui, sans-serif; font-weight: 700; }
+.f-mono   { font-family: 'Space Mono', 'Courier New', monospace; }
+.f-pixel  { font-family: 'Press Start 2P', monospace; }
+.f-comic  { font-family: 'Comic Neue', 'Noto Sans TC', cursive; font-weight: 700; }
+.zh-black { font-family: 'Noto Sans TC', sans-serif; font-weight: 900; }
+
+/* ----- backgrounds ----- */
+.meme-bg {
+  background-color: var(--bg);
+  color: var(--ink);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.10) 1.2px, transparent 1.6px),
+    radial-gradient(circle at 8px 8px, rgba(255,255,255,0.04) 1px, transparent 1.4px);
+  background-size: 16px 16px, 16px 16px;
+}
+.meme-bg.flat { background-image: none; }
+.meme-bg.lines {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0, transparent 22px, rgba(255,255,255,0.06) 22px, rgba(255,255,255,0.06) 23px);
+}
+.meme-bg.starbg {
+  background-image:
+    radial-gradient(circle at 30px 30px,   var(--pink) 2.5px, transparent 3px),
+    radial-gradient(circle at 80px 90px,   var(--cyan) 2.5px, transparent 3px),
+    radial-gradient(circle at 140px 50px,  var(--lime) 2.5px, transparent 3px),
+    radial-gradient(circle at 200px 130px, var(--violet) 2.5px, transparent 3px);
+  background-size: 240px 240px;
+}
+
+/* ----- 卡片 ----- */
+.meme-card {
+  background: var(--paper-card);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  position: relative;
+}
+.meme-card.flat { box-shadow: var(--shadow-soft); }
+.meme-card.tight { padding: 8px 12px; }
+.meme-card.pad { padding: 14px 16px; }
+
+/* ----- 按鈕 ----- */
+.btn {
+  font-family: 'Bangers', 'Noto Sans TC', sans-serif;
+  font-weight: 900;
+  background: var(--white);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.08s, box-shadow 0.08s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  text-transform: uppercase;
+}
+.btn:hover  { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(3px,3px);   box-shadow: 1px 1px 0 var(--ink); }
+.btn.pink   { background: var(--pink);   color: var(--accent-ink); }
+.btn.cyan   { background: var(--cyan);   color: var(--accent-ink); }
+.btn.lime   { background: var(--lime);   color: var(--accent-ink); }
+.btn.violet { background: var(--violet); color: var(--accent-ink); }
+.btn.red    { background: var(--red);    color: var(--accent-ink); }
+.btn.sm     { padding: 6px 12px; font-size: 14px; box-shadow: var(--shadow-soft); }
+.btn.lg     { padding: 14px 20px; font-size: 26px; }
+.btn.ghost  { background: transparent; box-shadow: none; border-style: dashed; }
+
+.iconbtn {
+  width: 36px; height: 36px;
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: var(--shadow-soft);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+}
+.iconbtn.sm { width: 28px; height: 28px; font-size: 13px; }
+
+/* ----- Impact 標題 ----- */
+.impact {
+  font-family: 'Bangers', 'Anton', 'Noto Sans TC', Impact, sans-serif;
+  font-weight: 900;
+  color: var(--ink);
+  -webkit-text-stroke: 2.5px var(--accent-ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 4px 0 var(--accent-ink);
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.impact.thick { -webkit-text-stroke: 3.5px var(--accent-ink); text-shadow: 4px 5px 0 var(--accent-ink); }
+
+/* 中文版 Impact (在深色底上 → 白字 + 深色描邊與陰影) */
+.zh-impact {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 900;
+  color: var(--ink);
+  -webkit-text-stroke: 2.5px var(--accent-ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 4px 0 var(--accent-ink);
+  letter-spacing: 0;
+  line-height: 1;
+}
+.zh-impact.thick { -webkit-text-stroke: 3.5px var(--accent-ink); text-shadow: 5px 6px 0 var(--accent-ink); }
+
+/* ----- chip / tag ----- */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: 700 12px/1 'Noto Sans TC', sans-serif;
+  white-space: nowrap;
+}
+.tag.pink   { background: var(--pink);   color: var(--accent-ink); }
+.tag.cyan   { background: var(--cyan);   color: var(--accent-ink); }
+.tag.lime   { background: var(--lime);   color: var(--accent-ink); }
+.tag.red    { background: var(--red);    color: var(--accent-ink); }
+.tag.violet { background: var(--violet); color: var(--accent-ink); }
+.tag.dash   { border-style: dashed; }
+.tag.black  { background: var(--bg-deep); color: var(--ink); border-color: var(--ink); }
+
+/* ----- 頭像 ----- */
+.avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px;
+  background: var(--cyan);
+  color: var(--accent-ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font: 900 18px/1 'Bangers', 'Noto Sans TC', cursive;
+  flex-shrink: 0;
+}
+.avatar.sm { width: 28px; height: 28px; font-size: 13px; box-shadow: 1.5px 1.5px 0 var(--ink); border-width: 2px; border-radius: 6px; }
+.avatar.lg { width: 64px; height: 64px; font-size: 28px; border-width: 3px; box-shadow: 3px 3px 0 var(--ink); }
+.avatar.xl { width: 92px; height: 92px; font-size: 40px; border-width: 3.5px; box-shadow: 4px 4px 0 var(--ink); border-radius: 12px; }
+
+/* ----- 字數提示格 ----- */
+.blank-row {
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.blank {
+  width: 32px; height: 38px;
+  background: var(--white);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-bottom: 5px solid var(--ink);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font: 900 22px/1 'Noto Sans TC', sans-serif;
+}
+.blank.lg { width: 46px; height: 56px; font-size: 32px; border-bottom-width: 7px; }
+.blank.tight { width: 22px; height: 28px; font-size: 14px; border-width: 2px; border-bottom-width: 3px; }
+.blank.revealed { background: var(--lime); color: var(--accent-ink); }
+.blank.empty { color: var(--ink-faint); }
+
+/* ----- 計時 ----- */
+.timer {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 900 22px/1 'Bangers', 'Noto Sans TC', sans-serif;
+  color: var(--ink);
+}
+.timer-bar {
+  height: 12px;
+  background: var(--bg-deep);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.timer-bar > .fill { height: 100%; background: var(--lime); border-radius: 999px; transition: width 0.3s; }
+.timer-bar.warn > .fill { background: var(--red); }
+.timer.warn { color: var(--red); }
+
+/* ----- 房號代碼 ----- */
+.code-cell {
+  width: 54px; height: 68px;
+  border: 3px solid var(--ink);
+  border-bottom: 8px solid var(--ink);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font: 900 38px/1 'Bangers', cursive;
+}
+.code-cell.focus { background: var(--pink); color: var(--accent-ink); }
+.code-cell.empty { color: var(--ink-faint); }
+
+/* ----- tilt ----- */
+.tilt-l1 { transform: rotate(-1.2deg); }
+.tilt-l2 { transform: rotate(-3deg); }
+.tilt-l3 { transform: rotate(-5deg); }
+.tilt-r1 { transform: rotate(1.2deg); }
+.tilt-r2 { transform: rotate(3deg); }
+.tilt-r3 { transform: rotate(5deg); }
+
+/* ----- 貼紙 ----- */
+.sticker {
+  position: absolute;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 4px 10px;
+  background: var(--pink);
+  color: var(--accent-ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  font: 900 14px/1 'Bangers', 'Noto Sans TC', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-soft);
+  white-space: nowrap;
+  z-index: 4;
+}
+
+/* ----- 爆炸星形 ----- */
+.starburst {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 80px; height: 80px;
+  background: var(--lime);
+  color: var(--accent-ink);
+  border: 2.5px solid var(--ink);
+  font: 900 24px/1 'Bangers', cursive;
+  clip-path: polygon(50% 0%, 60% 20%, 80% 12%, 75% 32%, 96% 35%, 80% 50%, 96% 70%, 75% 70%, 80% 90%, 60% 80%, 50% 100%, 40% 80%, 20% 90%, 25% 70%, 4% 70%, 20% 50%, 4% 35%, 25% 32%, 20% 12%, 40% 20%);
+  text-shadow: 2px 2px 0 var(--accent-ink);
+}
+
+/* ----- input ----- */
+.input {
+  border: 2.5px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font: 700 16px 'Noto Sans TC', sans-serif;
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  outline: none;
+}
+.input:focus { background: rgba(0, 212, 255, 0.12); }
+
+/* ----- screen frame ----- */
+.screen {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  position: relative;
+  color: var(--ink);
+  font-family: 'Noto Sans TC', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.screen > * { flex-shrink: 0; }
+
+.statusbar {
+  height: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 16px 0;
+  font: 900 12px/1 'Bangers', sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.appbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 14px 8px;
+  gap: 8px;
+}
+
+/* ----- banner / 跑馬燈 ----- */
+.banner {
+  background: var(--bg-deep);
+  color: var(--pink);
+  padding: 5px 8px;
+  font: 900 14px/1 'Bangers', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex; gap: 18px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.banner span::after { content: ' ●'; color: var(--cyan); }
+
+/* ----- 聊天泡泡 ----- */
+.chat-row { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 6px; min-width: 0; }
+.chat-row.you { flex-direction: row-reverse; }
+.chat-row .avatar { flex-shrink: 0; }
+.chat-bubble {
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+  max-width: 78%;
+  font-weight: 600;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.chat-bubble > div { min-width: 0; }
+.chat-sys { text-align: center; font-size: 10px; color: var(--ink-faint); font-weight: 700; padding: 4px 8px; word-break: break-word; }
+
+/* animations */
+@keyframes bob   { 0%,100%{transform:translateY(0) rotate(-1deg);} 50%{transform:translateY(-5px) rotate(2deg);} }
+@keyframes shake { 0%,100%{transform:rotate(-1deg);} 25%{transform:rotate(1.5deg);} 75%{transform:rotate(-1.5deg);} }
+@keyframes scoreBump {
+  0%   { transform: translate(-50%, 0) scale(0.8); opacity: 0; }
+  20%  { transform: translate(-50%, -10px) scale(1.2); opacity: 1; }
+  100% { transform: translate(-50%, -40px) scale(1); opacity: 0; }
+}
+.score-bump {
+  position: absolute; left: 50%; top: -6px;
+  transform: translate(-50%, 0);
+  font-family: 'Bangers', 'Noto Sans TC', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--lime);
+  -webkit-text-stroke: 1.5px var(--accent-ink);
+  text-shadow: 1.5px 2px 0 var(--accent-ink);
+  paint-order: stroke fill;
+  pointer-events: none;
+  animation: scoreBump 1.3s ease-out forwards;
+  white-space: nowrap;
+  z-index: 5;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.07);} }
+@keyframes flash { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+@keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+.bob   { animation: bob   3s ease-in-out infinite; }
+.shake { animation: shake 0.4s ease-in-out infinite; }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+.flash { animation: flash 0.8s ease-in-out infinite; }
+.marquee > * { display: inline-block; animation: marquee 18s linear infinite; }
+
+/* scrollbar hide */
+.screen *::-webkit-scrollbar { display: none; }
+.screen * { scrollbar-width: none; }
+
+/* utility */
+h1, h2, h3, p { margin: 0; }
+.gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; }

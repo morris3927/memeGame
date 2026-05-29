@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Python virtual envs
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# 注意: backend/data/ (題庫 + 圖檔) 故意 *不* 被忽略,因為它是專案的內容

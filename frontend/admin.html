@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>迷因猜猜 · 題庫管理</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+
+<style>
+  html, body { margin: 0; padding: 0; min-height: 100%; background: var(--bg); font-family: 'Noto Sans TC', sans-serif; color: var(--ink); }
+  #root { min-height: 100vh; }
+  .admin-wrap {
+    max-width: 1200px; margin: 0 auto; padding: 24px;
+  }
+  .admin-bg {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.10) 1.2px, transparent 1.6px),
+      radial-gradient(circle at 8px 8px, rgba(255,255,255,0.04) 1px, transparent 1.4px);
+    background-size: 16px 16px, 16px 16px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .year-section { margin-bottom: 32px; }
+  .year-head {
+    display: flex; align-items: baseline; gap: 6px;
+    padding: 10px 14px; margin-bottom: 14px;
+    background: var(--paper-card);
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .year-head:hover { background: var(--bg-soft); }
+  .qcard {
+    background: var(--paper-card);
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.1s;
+    display: flex; flex-direction: column;
+  }
+  .qcard:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+  .qcard .imgbox {
+    aspect-ratio: 1 / 1;
+    background: var(--bg-soft);
+    border-bottom: 2.5px solid var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .qcard .imgbox img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .qcard .imgbox.drag {
+    background: var(--lime); outline: 3px dashed var(--ink); outline-offset: -8px;
+  }
+  .qcard .imgbox .placeholder {
+    text-align: center; padding: 8px;
+  }
+  .qcard .answer-row {
+    padding: 8px 10px;
+    cursor: text;
+    background: var(--paper-card);
+    border-bottom: 1.5px dashed rgba(255,255,255,0.08);
+  }
+  .qcard .answer-row:hover { background: var(--bg-soft); }
+  .qcard .answer-row .answer-text {
+    font-size: 18px; font-weight: 900; color: var(--ink);
+    display: block; min-height: 24px;
+  }
+  .qcard .answer-row input {
+    width: 100%; font-size: 18px; font-weight: 900;
+    background: var(--bg); color: var(--ink);
+    border: 2px solid var(--pink); border-radius: 4px;
+    padding: 2px 6px; outline: none;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  .qcard .card-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 10px;
+  }
+  .iconbtn.xs {
+    width: 24px; height: 24px; font-size: 12px;
+    padding: 0; border-width: 2px; box-shadow: 1.5px 1.5px 0 var(--ink);
+    border-radius: 4px; cursor: pointer;
+    background: var(--white); color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .iconbtn.xs:hover { transform: translate(-1px,-1px); box-shadow: 2.5px 2.5px 0 var(--ink); }
+  .iconbtn.xs.danger { background: var(--red); color: var(--accent-ink); }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    display: flex; align-items: center; justify-content: center; z-index: 100;
+  }
+  .modal {
+    background: var(--paper-card); border: 2.5px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink); border-radius: 10px;
+    padding: 24px; width: 360px; max-width: 90vw;
+  }
+  .field {
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block; font-size: 11px; font-family: 'Space Mono', monospace;
+    color: var(--ink-faint); margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%; padding: 8px 10px;
+    background: var(--bg-soft); color: var(--ink);
+    border: 2px solid var(--ink); border-radius: 4px;
+    font-size: 15px; font-weight: 700; outline: none;
+    box-sizing: border-box;
+  }
+  .field input:focus, .field select:focus { box-shadow: 2px 2px 0 var(--pink); }
+  .toolbar {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 18px;
+  }
+  .toolbar input[type=search] {
+    flex: 1; min-width: 200px; padding: 8px 12px;
+    background: var(--bg-soft); color: var(--ink);
+    border: 2.5px solid var(--ink); border-radius: 6px;
+    font-size: 14px; font-weight: 700; outline: none;
+  }
+  .toolbar select {
+    padding: 8px 12px;
+    background: var(--bg-soft); color: var(--ink);
+    border: 2.5px solid var(--ink); border-radius: 6px;
+    font-size: 13px; font-weight: 700;
+  }
+  .login-box {
+    max-width: 360px; margin: 80px auto; padding: 28px;
+    background: var(--paper-card); border: 2.5px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink); border-radius: 10px;
+  }
+  .danger { background: var(--red) !important; color: var(--accent-ink) !important; }
+  .qcard .badge {
+    display: inline-block;
+    padding: 1px 6px; border-radius: 3px; font-size: 9px; font-weight: 900;
+    border: 1.5px solid var(--ink);
+  }
+  .b-easy { background: var(--lime); color: var(--accent-ink); }
+  .b-normal { background: var(--cyan); color: var(--accent-ink); }
+  .b-hard { background: var(--red); color: var(--accent-ink); }
+</style>
+</head>
+<body class="admin-bg">
+<div id="root"></div>
+
+<script type="text/babel" src="/admin.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# 啟動:  docker-compose up -d        (背景跑)
+# 停止:  docker-compose down
+# 重 build (例如改了 Python 套件):
+#        docker-compose up -d --build
+#
+# 預設打開 http://localhost:8000
+# admin token 透過 env 設定;不設用預設 'admin' (開發用)
+
+services:
+  memeguess:
+    build: .
+    image: memeguess:latest
+    container_name: memeguess
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # 改成你自己的 token 才能進 /admin
+      MG_ADMIN_TOKEN: ${MG_ADMIN_TOKEN:-admin}
+    volumes:
+      # 把題庫 + 圖檔掛出來,讓 admin 上傳的圖能持久化、
+      # 也能直接用編輯器改 questions.json
+      - ./backend/data:/app/backend/data
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/api/meta"]
+      interval: 30s
+      timeout: 3s
+      retries: 3

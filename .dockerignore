@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.git/
+.gitignore
+.venv/
+venv/
+.idea/
+.vscode/
+*.swp
+# 一次性題庫工具,不需要在 image 內
+scripts/
